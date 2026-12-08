@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="JAWA Computer melayani jual beli laptop, komputer, aksesoris, upgrade, dan servis komputer terpercaya." />
+  <title>JAWA Computer — Jual Beli & Service Komputer</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            ink: '#101828',
+            brand: '#2563EB',
+            accent: '#14B8A6',
+          },
+          boxShadow: {
+            soft: '0 18px 55px rgba(16, 24, 40, 0.09)',
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .hero-grid {
+      background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(to bottom, black, transparent 92%);
+    }
+    .product-card { transition: transform .25s ease, box-shadow .25s ease; }
+    .product-card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(16,24,40,.10); }
+    .faq-answer { display: none; }
+    .faq-item.active .faq-answer { display: block; }
+    .faq-item.active .faq-chevron { transform: rotate(180deg); }
+    .faq-chevron { transition: transform .2s ease; }
+    ::selection { background: #bfdbfe; color: #1e3a8a; }
+  </style>
+</head>
+<body class="bg-white text-slate-800 antialiased">
+  <div class="hidden bg-slate-950 text-slate-300 md:block">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-2 text-xs">
+      <p>Solusi lengkap untuk kebutuhan komputer dan laptop Anda.</p>
+      <div class="flex items-center gap-5">
+        <span class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span> Senin–Sabtu, 09.00–18.00</span>
+        <a href="#kontak" class="transition hover:text-white">Hubungi kami</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="sticky top-0 z-50 border-b border-slate-100 bg-white/90 backdrop-blur-xl">
+    <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-6">
+      <a href="#beranda" class="flex items-center gap-3" aria-label="JAWA Computer - Beranda">
+        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-white shadow-lg shadow-blue-600/20">
+          <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9h10M7 12h6"/></svg>
+        </span>
+        <span class="leading-tight"><span class="block text-lg font-black tracking-tight text-slate-950">JAWA<span class="text-blue-600">.</span></span><span class="block text-[9px] font-bold uppercase tracking-[.22em] text-slate-500">Computer & Service</span></span>
+      </a>
+
+      <div class="hidden items-center gap-8 text-sm font-semibold text-slate-600 lg:flex">
+        <a class="transition hover:text-blue-600" href="#beranda">Beranda</a>
+        <a class="transition hover:text-blue-600" href="#layanan">Layanan</a>
+        <a class="transition hover:text-blue-600" href="#produk">Produk</a>
+        <a class="transition hover:text-blue-600" href="#tentang">Tentang Kami</a>
+        <a class="transition hover:text-blue-600" href="#kontak">Kontak</a>
+      </div>
+
+      <a href="#booking" class="hidden rounded-full bg-blue-600 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-blue-600/20 transition hover:-translate-y-0.5 hover:bg-blue-700 lg:inline-flex">Konsultasi Servis <span class="ml-2">↗</span></a>
+      <button id="menuButton" class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-700 lg:hidden" aria-label="Buka menu" aria-expanded="false" aria-controls="mobileMenu">
+        <svg id="menuIcon" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </nav>
+    <div id="mobileMenu" class="hidden border-t border-slate-100 bg-white px-5 py-4 lg:hidden">
+      <div class="flex flex-col gap-4 text-sm font-semibold text-slate-700">
+        <a href="#beranda" class="mobile-link">Beranda</a>
+        <a href="#layanan" class="mobile-link">Layanan</a>
+        <a href="#produk" class="mobile-link">Produk</a>
+        <a href="#tentang" class="mobile-link">Tentang Kami</a>
+        <a href="#kontak" class="mobile-link">Kontak</a>
+        <a href="#booking" class="rounded-xl bg-blue-600 px-4 py-3 text-center font-bold text-white">Booking Servis</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="beranda" class="relative isolate overflow-hidden bg-slate-950">
+      <div class="hero-grid absolute inset-0 opacity-70"></div>
+      <div class="absolute -right-40 -top-48 h-[560px] w-[560px] rounded-full bg-blue-600/25 blur-[100px]"></div>
+      <div class="absolute -bottom-64 left-1/4 h-[440px] w-[440px] rounded-full bg-teal-400/10 blur-[100px]"></div>
+      <div class="relative mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 md:px-6 md:py-28 lg:grid-cols-[1.05fr_.95fr] lg:gap-16">
+        <div class="max-w-2xl">
+          <div class="mb-7 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] px-4 py-2 text-xs font-semibold tracking-wide text-blue-200">
+            <span class="h-2 w-2 animate-pulse rounded-full bg-emerald-400"></span>
+            PARTNER TEKNOLOGI ANDA
+          </div>
+          <h1 class="text-4xl font-black leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-6xl">Performa maksimal,<br/><span class="bg-gradient-to-r from-blue-400 to-teal-300 bg-clip-text text-transparent">tanpa kompromi.</span></h1>
+          <p class="mt-6 max-w-xl text-base leading-8 text-slate-300 md:text-lg">Temukan komputer dan laptop berkualitas, jual perangkat lama Anda, atau percayakan perbaikannya kepada teknisi kami.</p>
+          <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+            <a href="#produk" class="inline-flex items-center justify-center rounded-full bg-blue-600 px-7 py-3.5 text-sm font-bold text-white shadow-xl shadow-blue-600/25 transition hover:-translate-y-1 hover:bg-blue-500">Jelajahi Produk <span class="ml-3 text-lg">↗</span></a>
+            <a href="#layanan" class="inline-flex items-center justify-center rounded-full border border-white/20 px-7 py-3.5 text-sm font-bold text-white transition hover:bg-white/10">Lihat Layanan</a>
+          </div>
+          <div class="mt-12 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-white/10 pt-7">
+            <div><p class="text-2xl font-black text-white">100%</p><p class="mt-1 text-xs text-slate-400">Fokus pada kualitas</p></div>
+            <div class="h-9 w-px bg-white/15"></div>
+            <div><p class="text-2xl font-black text-white">1-on-1</p><p class="mt-1 text-xs text-slate-400">Konsultasi kebutuhan</p></div>
+            <div class="h-9 w-px bg-white/15"></div>
+            <div><p class="text-2xl font-black text-white">Terpercaya</p><p class="mt-1 text-xs text-slate-400">Layanan transparan</p></div>
+          </div>
+        </div>
+
+        <div class="relative mx-auto w-full max-w-xl lg:max-w-none">
+          <div class="absolute -inset-5 rounded-[2rem] bg-gradient-to-br from-blue-500/20 to-teal-300/10 blur-2xl"></div>
+          <div class="relative overflow-hidden rounded-[1.7rem] border border-white/15 bg-slate-800 shadow-2xl">
+            <img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=1200&q=85" alt="Laptop dan perangkat komputer di meja kerja" class="h-[320px] w-full object-cover sm:h-[410px]" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/10 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
+              <div class="flex items-end justify-between gap-4">
+                <div><p class="text-xs font-bold uppercase tracking-[.2em] text-teal-300">JAWA recommendation</p><h2 class="mt-2 text-2xl font-extrabold text-white">Upgrade your setup.</h2><p class="mt-2 max-w-xs text-sm leading-6 text-slate-300">Perangkat yang tepat untuk belajar, bekerja, dan berkarya.</p></div>
+                <span class="hidden h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-white/20 bg-white/10 text-2xl text-white backdrop-blur sm:flex">⌘</span>
+              </div>
+            </div>
+          </div>
+          <div class="absolute -bottom-5 -left-3 rounded-2xl border border-slate-100 bg-white p-4 shadow-soft sm:-left-8">
+            <div class="flex items-center gap-3"><span class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-xl text-emerald-600">✓</span><div><p class="text-sm font-extrabold text-slate-900">Siap bantu Anda</p><p class="mt-0.5 text-xs text-slate-500">Dari pembelian hingga perbaikan</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="layanan" class="py-20 md:py-24">
+      <div class="mx-auto max-w-7xl px-5 md:px-6">
+        <div class="mx-auto max-w-2xl text-center">
+          <p class="text-xs font-extrabold uppercase tracking-[.22em] text-blue-600">Apa yang kami kerjakan</p>
+          <h2 class="mt-4 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">Semua kebutuhan komputer,<br class="hidden sm:block"/> ada dalam satu tempat.</h2>
+          <p class="mt-4 leading-7 text-slate-500">Mulai dari mencari perangkat, menjual laptop bekas, sampai memperbaiki komputer yang bermasalah.</p>
+        </div>
+        <div class="mt-14 grid gap-5 md:grid-cols-3">
+          <article class="group rounded-3xl border border-slate-200 bg-white p-7 transition hover:-translate-y-1 hover:border-blue-200 hover:shadow-soft">
+            <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 transition group-hover:bg-blue-600 group-hover:text-white"><svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M8 9h8"/></svg></span>
+            <h3 class="mt-6 text-xl font-extrabold text-slate-950">Jual Komputer & Laptop</h3>
+            <p class="mt-3 text-sm leading-7 text-slate-500">Pilihan laptop, PC rakitan, komponen, dan aksesoris untuk berbagai kebutuhan dan anggaran.</p>
+            <a href="#produk" class="mt-6 inline-flex items-center text-sm font-bold text-blue-600">Lihat katalog <span class="ml-2 transition group-hover:translate-x-1">→</span></a>
+          </article>
+          <article class="group rounded-3xl border border-slate-200 bg-white p-7 transition hover:-translate-y-1 hover:border-blue-200 hover:shadow-soft">
+            <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-teal-50 text-teal-600 transition group-hover:bg-teal-600 group-hover:text-white"><svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5z"/><path d="m4.5 7.8 7.5 4.3 7.5-4.3M12 12v8.5M8 5.3l8 4.5"/></svg></span>
+            <h3 class="mt-6 text-xl font-extrabold text-slate-950">Beli & Tukar Tambah</h3>
+            <p class="mt-3 text-sm leading-7 text-slate-500">Ingin menjual perangkat lama atau upgrade ke perangkat baru? Konsultasikan kondisinya dengan kami.</p>
+            <a href="#jual-perangkat" class="mt-6 inline-flex items-center text-sm font-bold text-blue-600">Jual perangkat <span class="ml-2 transition group-hover:translate-x-1">→</span></a>
+          </article>
+          <article class="group rounded-3xl border border-slate-200 bg-white p-7 transition hover:-translate-y-1 hover:border-blue-200 hover:shadow-soft">
+            <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-50 text-orange-500 transition group-hover:bg-orange-500 group-hover:text-white"><svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3 18l3 3 5.3-5.3a5 5 0 0 0 6.4-6.4L14 13l-3-3z"/><path d="m15 5 4-2 2 2-2 4"/></svg></span>
+            <h3 class="mt-6 text-xl font-extrabold text-slate-950">Service & Upgrade</h3>
+            <p class="mt-3 text-sm leading-7 text-slate-500">Penanganan masalah laptop dan PC, instalasi software, upgrade SSD/RAM, serta perawatan perangkat.</p>
+            <a href="#booking" class="mt-6 inline-flex items-center text-sm font-bold text-blue-600">Booking servis <span class="ml-2 transition group-hover:translate-x-1">→</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="produk" class="bg-slate-50 py-20 md:py-24">
+      <div class="mx-auto max-w-7xl px-5 md:px-6">
+        <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div><p class="text-xs font-extrabold uppercase tracking-[.22em] text-blue-600">Pilihan perangkat</p><h2 class="mt-3 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">Produk unggulan.</h2><p class="mt-3 max-w-xl text-sm leading-7 text-slate-500">Temukan perangkat yang sesuai dengan kebutuhan Anda. Hubungi kami untuk cek ketersediaan dan spesifikasi lengkap.</p></div>
+          <a href="#kontak" class="inline-flex items-center text-sm font-bold text-blue-600">Tanyakan produk lainnya <span class="ml-2">↗</span></a>
+        </div>
+
+        <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+          <div class="relative flex-1">
+            <svg class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            <input id="productSearch" type="search" placeholder="Cari laptop, PC, keyboard..." class="w-full rounded-xl border border-slate-200 bg-white py-3.5 pl-12 pr-4 text-sm outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10" />
+          </div>
+          <div id="categoryFilters" class="flex flex-wrap gap-2" aria-label="Filter kategori produk">
+            <button data-category="Semua" class="filter-button rounded-xl bg-blue-600 px-4 py-3 text-sm font-bold text-white">Semua</button>
+            <button data-category="Laptop" class="filter-button rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-600 transition hover:border-blue-300">Laptop</button>
+            <button data-category="Komputer" class="filter-button rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-600 transition hover:border-blue-300">Komputer</button>
+            <button data-category="Aksesoris" class="filter-button rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-600 transition hover:border-blue-300">Aksesoris</button>
+          </div>
+        </div>
+
+        <div id="productGrid" class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        </div>
+        <p id="emptyProducts" class="hidden py-12 text-center text-sm text-slate-500">Produk tidak ditemukan. Coba kata kunci atau kategori lain.</p>
+        <p class="mt-6 text-center text-xs text-slate-400">* Produk, gambar, harga, dan ketersediaan pada halaman ini merupakan contoh dan dapat Anda ubah.</p>
+      </div>
+    </section>
+
+    <section id="jual-perangkat" class="py-20 md:py-24">
+      <div class="mx-auto grid max-w-7xl items-center gap-12 px-5 md:px-6 lg:grid-cols-2">
+        <div class="relative overflow-hidden rounded-[2rem] bg-slate-900 p-8 text-white sm:p-12">
+          <div class="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-blue-500/30 blur-3xl"></div>
+          <div class="relative">
+            <span class="inline-flex rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[.2em] text-blue-200">Sell • Upgrade • Repeat</span>
+            <h2 class="mt-6 max-w-md text-3xl font-black leading-tight sm:text-4xl">Perangkat lama masih punya nilai.</h2>
+            <p class="mt-4 max-w-md text-sm leading-7 text-slate-300">Punya laptop atau komputer yang sudah jarang dipakai? Hubungi kami untuk konsultasi penjualan atau tukar tambah.</p>
+            <a id="sellWhatsapp" href="#kontak" class="mt-8 inline-flex rounded-full bg-white px-6 py-3 text-sm font-extrabold text-slate-950 transition hover:bg-blue-100">Tawarkan perangkat saya <span class="ml-2">↗</span></a>
+          </div>
+        </div>
+        <div>
+          <p class="text-xs font-extrabold uppercase tracking-[.22em] text-blue-600">Mengapa JAWA?</p>
+          <h2 class="mt-3 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">Belanja lebih nyaman,<br/>perangkat lebih terawat.</h2>
+          <div class="mt-8 space-y-6">
+            <div class="flex gap-4"><span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 font-bold text-blue-600">01</span><div><h3 class="font-extrabold text-slate-900">Konsultasi sesuai kebutuhan</h3><p class="mt-1 text-sm leading-6 text-slate-500">Kami bantu memilih spesifikasi berdasarkan aktivitas dan anggaran Anda.</p></div></div>
+            <div class="flex gap-4"><span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 font-bold text-blue-600">02</span><div><h3 class="font-extrabold text-slate-900">Pengecekan perangkat</h3><p class="mt-1 text-sm leading-6 text-slate-500">Kondisi perangkat diperiksa dan dijelaskan sebelum transaksi atau pengerjaan.</p></div></div>
+            <div class="flex gap-4"><span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 font-bold text-blue-600">03</span><div><h3 class="font-extrabold text-slate-900">Komunikasi transparan</h3><p class="mt-1 text-sm leading-6 text-slate-500">Estimasi biaya dan tindakan servis dikomunikasikan terlebih dahulu kepada pelanggan.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="booking" class="bg-blue-50/70 py-20 md:py-24">
+      <div class="mx-auto grid max-w-7xl gap-12 px-5 md:px-6 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
+        <div class="pt-2">
+          <p class="text-xs font-extrabold uppercase tracking-[.22em] text-blue-600">Servis perangkat</p>
+          <h2 class="mt-3 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">Komputer bermasalah?<br/>Kami siap membantu.</h2>
+          <p class="mt-5 text-sm leading-7 text-slate-600">Ceritakan kendala perangkat Anda melalui formulir ini. Detail permintaan akan disiapkan sebagai pesan WhatsApp agar tim kami dapat menindaklanjutinya.</p>
+          <div class="mt-8 space-y-4 text-sm text-slate-700">
+            <div class="flex items-center gap-3"><span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-blue-600 shadow-sm">✓</span>Diagnosa dan konsultasi awal</div>
+            <div class="flex items-center gap-3"><span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-blue-600 shadow-sm">✓</span>Upgrade RAM dan penyimpanan</div>
+            <div class="flex items-center gap-3"><span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-blue-600 shadow-sm">✓</span>Instalasi dan perawatan software</div>
+            <div class="flex items-center gap-3"><span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-blue-600 shadow-sm">✓</span>Perbaikan laptop dan PC</div>
+          </div>
+        </div>
+        <form id="serviceForm" class="rounded-3xl border border-blue-100 bg-white p-6 shadow-soft sm:p-9">
+          <div class="mb-7"><h3 class="text-xl font-extrabold text-slate-950">Form booking servis</h3><p class="mt-1 text-sm text-slate-500">Isi detail berikut, lalu lanjutkan melalui WhatsApp.</p></div>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div><label for="customerName" class="mb-2 block text-sm font-semibold text-slate-700">Nama lengkap *</label><input id="customerName" name="name" required type="text" placeholder="Nama Anda" class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10" /></div>
+            <div><label for="customerPhone" class="mb-2 block text-sm font-semibold text-slate-700">Nomor WhatsApp *</label><input id="customerPhone" name="phone" required type="tel" placeholder="08xxxxxxxxxx" pattern="[0-9+() -]{8,20}" class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10" /></div>
+            <div><label for="deviceType" class="mb-2 block text-sm font-semibold text-slate-700">Jenis perangkat *</label><select id="deviceType" name="device" required class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"><option value="">Pilih perangkat</option><option>Laptop</option><option>Komputer / PC</option><option>Monitor</option><option>Lainnya</option></select></div>
+            <div><label for="serviceType" class="mb-2 block text-sm font-semibold text-slate-700">Jenis layanan *</label><select id="serviceType" name="service" required class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"><option value="">Pilih layanan</option><option>Diagnosa kerusakan</option><option>Instalasi software</option><option>Upgrade RAM / SSD</option><option>Perbaikan hardware</option><option>Perawatan / cleaning</option><option>Lainnya</option></select></div>
+            <div class="sm:col-span-2"><label for="problem" class="mb-2 block text-sm font-semibold text-slate-700">Ceritakan kendala perangkat *</label><textarea id="problem" name="problem" required rows="4" placeholder="Contoh: Laptop terasa lambat dan sering mati sendiri..." class="w-full resize-y rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"></textarea></div>
+          </div>
+          <button type="submit" class="mt-6 flex w-full items-center justify-center rounded-xl bg-blue-600 px-6 py-4 text-sm font-extrabold text-white shadow-lg shadow-blue-600/20 transition hover:-translate-y-0.5 hover:bg-blue-700">Kirim permintaan via WhatsApp <span class="ml-2 text-lg">↗</span></button>
+          <p class="mt-3 text-center text-xs text-slate-400">Data akan digunakan untuk menyusun pesan WhatsApp ke toko.</p>
+        </form>
+      </div>
+    </section>
+
+    <section id="tentang" class="py-20 md:py-24">
+      <div class="mx-auto grid max-w-7xl gap-14 px-5 md:px-6 lg:grid-cols-2">
+        <div>
+          <p class="text-xs font-extrabold uppercase tracking-[.22em] text-blue-600">Tentang JAWA Computer</p>
+          <h2 class="mt-3 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">Teknologi jadi lebih mudah.</h2>
+          <p class="mt-5 text-sm leading-8 text-slate-500">JAWA Computer adalah konsep toko komputer yang menyediakan layanan jual beli perangkat dan perawatan komputer dalam satu tempat. Kami ingin membantu pelanggan mendapatkan perangkat yang tepat sekaligus solusi ketika perangkat mengalami kendala.</p>
+          <p class="mt-4 text-sm leading-8 text-slate-500">Kami mengutamakan komunikasi yang jelas, rekomendasi sesuai kebutuhan, dan proses pengerjaan yang dikonfirmasikan kepada pelanggan.</p>
+          <a href="#kontak" class="mt-7 inline-flex items-center rounded-full bg-slate-950 px-6 py-3 text-sm font-bold text-white transition hover:bg-blue-700">Kenali toko kami <span class="ml-2">→</span></a>
+        </div>
+        <div>
+          <p class="text-xs font-extrabold uppercase tracking-[.22em] text-blue-600">Pertanyaan umum</p>
+          <h2 class="mt-3 text-2xl font-black tracking-tight text-slate-950">Ada yang ingin ditanyakan?</h2>
+          <div id="faqList" class="mt-7 divide-y divide-slate-200 border-y border-slate-200">
+            <div class="faq-item py-5"><button class="faq-question flex w-full items-center justify-between gap-4 text-left text-sm font-bold text-slate-900" aria-expanded="false"><span>Apakah bisa konsultasi sebelum membeli komputer?</span><svg class="faq-chevron h-5 w-5 shrink-0 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button><p class="faq-answer pr-8 pt-3 text-sm leading-7 text-slate-500">Tentu. Hubungi kami dan jelaskan kebutuhan serta anggaran Anda. Tim kami dapat membantu memberi rekomendasi perangkat.</p></div>
+            <div class="faq-item py-5"><button class="faq-question flex w-full items-center justify-between gap-4 text-left text-sm font-bold text-slate-900" aria-expanded="false"><span>Apakah toko menerima laptop atau PC bekas?</span><svg class="faq-chevron h-5 w-5 shrink-0 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button><p class="faq-answer pr-8 pt-3 text-sm leading-7 text-slate-500">Anda dapat menghubungi kami untuk menginformasikan merek, tipe, spesifikasi, dan kondisi perangkat. Penilaian dilakukan setelah pengecekan.</p></div>
+            <div class="faq-item py-5"><button class="faq-question flex w-full items-center justify-between gap-4 text-left text-sm font-bold text-slate-900" aria-expanded="false"><span>Berapa lama proses servis komputer?</span><svg class="faq-chevron h-5 w-5 shrink-0 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button><p class="faq-answer pr-8 pt-3 text-sm leading-7 text-slate-500">Durasi bergantung pada jenis kerusakan dan ketersediaan suku cadang. Estimasi akan diinformasikan setelah pengecekan awal.</p></div>
+            <div class="faq-item py-5"><button class="faq-question flex w-full items-center justify-between gap-4 text-left text-sm font-bold text-slate-900" aria-expanded="false"><span>Apakah harga di katalog selalu tersedia?</span><svg class="faq-chevron h-5 w-5 shrink-0 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button><p class="faq-answer pr-8 pt-3 text-sm leading-7 text-slate-500">Katalog ini merupakan contoh tampilan. Silakan hubungi toko untuk memastikan harga terbaru dan stok produk.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontak" class="px-5 pb-20 md:px-6 md:pb-24">
+      <div class="mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-gradient-to-r from-blue-700 via-blue-600 to-indigo-700 px-7 py-12 text-center text-white shadow-xl shadow-blue-600/20 sm:px-12 sm:py-16">
+        <p class="text-xs font-extrabold uppercase tracking-[.24em] text-blue-100">Let's talk tech</p>
+        <h2 class="mx-auto mt-4 max-w-2xl text-3xl font-black tracking-tight sm:text-4xl">Siap menemukan solusi komputer yang tepat?</h2>
+        <p class="mx-auto mt-4 max-w-xl text-sm leading-7 text-blue-100">Tanyakan produk, konsultasikan perangkat, atau jadwalkan servis bersama tim JAWA Computer.</p>
+        <a id="mainWhatsapp" href="#" target="_blank" rel="noopener" class="mt-8 inline-flex items-center rounded-full bg-white px-7 py-3.5 text-sm font-extrabold text-blue-700 transition hover:-translate-y-1 hover:bg-blue-50">Chat WhatsApp sekarang <span class="ml-2 text-lg">↗</span></a>
+        <p class="mt-5 text-xs text-blue-100/80">Alamat toko: Tambahkan alamat toko Anda di sini</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-slate-950 text-slate-400">
+    <div class="mx-auto grid max-w-7xl gap-10 px-5 py-12 md:grid-cols-2 md:px-6 lg:grid-cols-4">
+      <div class="lg:col-span-2">
+        <a href="#beranda" class="inline-flex items-center gap-3"><span class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-white"><svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span class="text-lg font-black tracking-tight text-white">JAWA<span class="text-blue-400">.</span></span></a>
+        <p class="mt-4 max-w-sm text-sm leading-7">Toko komputer untuk kebutuhan jual beli perangkat, aksesoris, perbaikan, dan upgrade komputer Anda.</p>
+      </div>
+      <div><h3 class="text-sm font-extrabold text-white">Navigasi</h3><div class="mt-4 flex flex-col gap-3 text-sm"><a href="#layanan" class="transition hover:text-white">Layanan</a><a href="#produk" class="transition hover:text-white">Produk</a><a href="#tentang" class="transition hover:text-white">Tentang Kami</a><a href="#booking" class="transition hover:text-white">Booking Servis</a></div></div>
+      <div><h3 class="text-sm font-extrabold text-white">Informasi Toko</h3><div class="mt-4 space-y-3 text-sm"><p>Senin–Sabtu, 09.00–18.00</p><p>WhatsApp: 08xx-xxxx-xxxx</p><p>Alamat: Isi alamat toko</p></div></div>
+    </div>
+    <div class="border-t border-white/10"><div class="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-5 text-xs md:flex-row md:items-center md:justify-between md:px-6"><p>© <span id="currentYear"></span> JAWA Computer. All rights reserved.</p><p>Built for better computing experience.</p></div></div>
+  </footer>
+
+  <script>
+    const WHATSAPP_NUMBER = '6288210322401';
+
+    const products = [
+      {
+        id: 1,
+        name: 'Laptop Productivity 14”',
+        category: 'Laptop',
+        price: 7250000,
+        label: 'Pilihan populer',
+        description: 'Ringkas untuk belajar, bekerja, dan aktivitas harian.',
+        image: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85'
+      },
+      {
+        id: 2,
+        name: 'Laptop Performance 15”',
+        category: 'Laptop',
+        price: 12450000,
+        label: 'Performance',
+        description: 'Performa lebih bertenaga untuk multitasking dan pekerjaan kreatif.',
+        image: 'https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=900&q=85'
+      },
+      {
+        id: 3,
+        name: 'Custom PC Desktop',
+        category: 'Komputer',
+        price: 8950000,
+        label: 'Bisa custom',
+        description: 'Rakit PC sesuai kebutuhan dan anggaran Anda.',
+        image: 'https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=900&q=85'
+      },
+      {
+        id: 4,
+        name: 'Monitor IPS 24”',
+        category: 'Komputer',
+        price: 1650000,
+        label: 'Full HD',
+        description: 'Tampilan lega untuk produktivitas dan hiburan.',
+        image: 'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=900&q=85'
+      },
+      {
+        id: 5,
+        name: 'Mechanical Keyboard',
+        category: 'Aksesoris',
+        price: 450000,
+        label: 'Aksesoris',
+        description: 'Keyboard nyaman untuk mengetik dan setup harian.',
+        image: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=900&q=85'
+      },
+      {
+        id: 6,
+        name: 'Wireless Mouse',
+        category: 'Aksesoris',
+        price: 185000,
+        label: 'Essential',
+        description: 'Mouse wireless praktis untuk meja kerja yang rapi.',
+        image: 'https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=900&q=85'
+      }
+    ];
+
+    const productGrid = document.getElementById('productGrid');
+    const productSearch = document.getElementById('productSearch');
+    const emptyProducts = document.getElementById('emptyProducts');
+    let activeCategory = 'Semua';
+
+    function formatRupiah(amount) {
+      return new Intl.NumberFormat('id-ID', {
+        style: 'currency',
+        currency: 'IDR',
+        maximumFractionDigits: 0
+      }).format(amount);
+    }
+
+    function makeWhatsAppUrl(message) {
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    }
+
+    function renderProducts() {
+      const keyword = productSearch.value.trim().toLowerCase();
+      const filteredProducts = products.filter((product) => {
+        const matchesCategory = activeCategory === 'Semua' || product.category === activeCategory;
+        const searchableText = `${product.name} ${product.category} ${product.description}`.toLowerCase();
+        return matchesCategory && searchableText.includes(keyword);
+      });
+
+      productGrid.innerHTML = filteredProducts.map((product) => `
+        <article class="product-card overflow-hidden rounded-2xl border border-slate-200 bg-white">
+          <div class="relative h-52 overflow-hidden bg-slate-100">
+            <img src="${product.image}" alt="${product.name}" loading="lazy" class="h-full w-full object-cover transition duration-500 hover:scale-105" />
+            <span class="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-wider text-blue-700 shadow-sm">${product.label}</span>
+          </div>
+          <div class="p-5">
+            <div class="flex items-center justify-between gap-3"><span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">${product.category}</span><span class="text-[10px] font-semibold text-emerald-600">Tanyakan stok</span></div>
+            <h3 class="mt-2 text-lg font-extrabold text-slate-950">${product.name}</h3>
+            <p class="mt-2 min-h-10 text-xs leading-5 text-slate-500">${product.description}</p>
+            <div class="mt-5 flex items-center justify-between gap-3 border-t border-slate-100 pt-4">
+              <div><p class="text-[10px] text-slate-400">Mulai dari</p><p class="mt-1 text-base font-black text-slate-950">${formatRupiah(product.price)}</p></div>
+              <button type="button" data-product-id="${product.id}" class="product-inquiry rounded-lg bg-blue-50 px-4 py-2.5 text-xs font-extrabold text-blue-700 transition hover:bg-blue-600 hover:text-white">Tanya produk ↗</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      emptyProducts.classList.toggle('hidden', filteredProducts.length !== 0);
+    }
+
+    document.getElementById('categoryFilters').addEventListener('click', (event) => {
+      const button = event.target.closest('[data-category]');
+      if (!button) return;
+
+      activeCategory = button.dataset.category;
+      document.querySelectorAll('.filter-button').forEach((filterButton) => {
+        const isActive = filterButton === button;
+        filterButton.className = isActive
+          ? 'filter-button rounded-xl bg-blue-600 px-4 py-3 text-sm font-bold text-white'
+          : 'filter-button rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-600 transition hover:border-blue-300';
+      });
+      renderProducts();
+    });
+
+    productSearch.addEventListener('input', renderProducts);
+
+    productGrid.addEventListener('click', (event) => {
+      const button = event.target.closest('.product-inquiry');
+      if (!button) return;
+      const product = products.find((item) => item.id === Number(button.dataset.productId));
+      if (!product) return;
+
+      const message = `Halo JAWA Computer, saya ingin bertanya tentang produk:\n\nNama produk: ${product.name}\nKategori: ${product.category}\nHarga contoh: ${formatRupiah(product.price)}\n\nApakah produk ini tersedia?`;
+      window.open(makeWhatsAppUrl(message), '_blank', 'noopener');
+    });
+
+    document.getElementById('serviceForm').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const formData = new FormData(event.currentTarget);
+      const message = [
+        'Halo JAWA Computer, saya ingin booking/konsultasi servis.',
+        '',
+        `Nama: ${formData.get('name')}`,
+        `Nomor WhatsApp: ${formData.get('phone')}`,
+        `Perangkat: ${formData.get('device')}`,
+        `Jenis layanan: ${formData.get('service')}`,
+        `Kendala: ${formData.get('problem')}`
+      ].join('\n');
+
+      window.open(makeWhatsAppUrl(message), '_blank', 'noopener');
+    });
+
+    document.getElementById('sellWhatsapp').href = makeWhatsAppUrl('Halo JAWA Computer, saya ingin menjual atau tukar tambah perangkat komputer/laptop. Bagaimana prosedurnya?');
+    document.getElementById('sellWhatsapp').target = '_blank';
+    document.getElementById('sellWhatsapp').rel = 'noopener';
+    document.getElementById('mainWhatsapp').href = makeWhatsAppUrl('Halo JAWA Computer, saya ingin bertanya mengenai produk dan layanan toko.');
+
+    document.querySelectorAll('.faq-question').forEach((button) => {
+      button.addEventListener('click', () => {
+        const currentItem = button.closest('.faq-item');
+        const shouldOpen = !currentItem.classList.contains('active');
+        document.querySelectorAll('.faq-item').forEach((item) => {
+          item.classList.remove('active');
+          item.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+        });
+        if (shouldOpen) {
+          currentItem.classList.add('active');
+          button.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+
+    const menuButton = document.getElementById('menuButton');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuButton.addEventListener('click', () => {
+      const isExpanded = menuButton.getAttribute('aria-expanded') === 'true';
+      menuButton.setAttribute('aria-expanded', String(!isExpanded));
+      mobileMenu.classList.toggle('hidden');
+      menuButton.setAttribute('aria-label', isExpanded ? 'Buka menu' : 'Tutup menu');
+      document.getElementById('menuIcon').innerHTML = isExpanded
+        ? '<path d="M4 6h16M4 12h16M4 18h16"/>'
+        : '<path d="m6 6 12 12M18 6 6 18"/>';
+    });
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.setAttribute('aria-label', 'Buka menu');
+        document.getElementById('menuIcon').innerHTML = '<path d="M4 6h16M4 12h16M4 18h16"/>';
+      });
+    });
+
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    renderProducts();
+  </script>
+</body>
+</html>
