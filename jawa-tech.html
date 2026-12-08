@@ -1,0 +1,1622 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JawaTech Computer | Jual Beli & Service Komputer Profesional</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            slate: {
+              950: '#020617',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200 overflow-x-hidden">
+
+  <!-- ==================== NAVBAR STICKY ==================== -->
+  <header class="sticky top-0 z-40 bg-slate-950/85 backdrop-blur-md border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Logo -->
+        <a href="#beranda" class="flex items-center gap-2.5 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-emerald-500 flex items-center justify-center shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
+            <i data-lucide="cpu" class="w-6 h-6 text-slate-950"></i>
+          </div>
+          <div>
+            <span class="text-lg sm:text-xl font-extrabold tracking-tight text-white">Jawa<span class="text-cyan-400">Tech</span></span>
+            <span class="block text-[10px] uppercase tracking-widest text-slate-400 -mt-1">Computer Store &amp; Service</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-1">
+          <a href="#beranda" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-cyan-400 hover:bg-slate-900 transition-colors">Beranda</a>
+          <a href="#katalog" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-cyan-400 hover:bg-slate-900 transition-colors">Katalog</a>
+          <a href="#service" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-cyan-400 hover:bg-slate-900 transition-colors">Layanan Service</a>
+          <a href="#trade-in" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-cyan-400 hover:bg-slate-900 transition-colors">Jual/Tukar Tambah</a>
+          <a href="#cek-service" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-cyan-400 hover:bg-slate-900 transition-colors">Cek Service</a>
+          <a href="#faq" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-cyan-400 hover:bg-slate-900 transition-colors">FAQ</a>
+        </nav>
+
+        <!-- Actions: Cart & Mobile Menu -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button
+            id="openCartBtn"
+            type="button"
+            class="relative inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-200 transition-all cursor-pointer"
+            aria-label="Buka Keranjang Belanja"
+          >
+            <i data-lucide="shopping-cart" class="w-5 h-5 text-cyan-400"></i>
+            <span class="hidden sm:inline text-sm font-semibold">Keranjang</span>
+            <span
+              id="cartBadge"
+              class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 text-xs font-bold rounded-full bg-emerald-500 text-slate-950"
+            >0</span>
+          </button>
+
+          <!-- Mobile Hamburger -->
+          <button
+            id="mobileMenuBtn"
+            type="button"
+            class="lg:hidden p-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-200 transition-colors"
+            aria-label="Buka Menu Navigasi"
+          >
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-800 bg-slate-950/95 backdrop-blur-lg">
+      <div class="px-4 py-3 space-y-1">
+        <a href="#beranda" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-900 hover:text-cyan-400">Beranda</a>
+        <a href="#katalog" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-900 hover:text-cyan-400">Katalog Produk</a>
+        <a href="#service" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-900 hover:text-cyan-400">Layanan Service &amp; Booking</a>
+        <a href="#trade-in" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-900 hover:text-cyan-400">Jual / Tukar Tambah</a>
+        <a href="#cek-service" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-900 hover:text-cyan-400">Cek Status Service</a>
+        <a href="#faq" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-900 hover:text-cyan-400">FAQ</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="beranda" class="relative overflow-hidden pt-12 pb-20 sm:pt-20 sm:pb-28">
+      <!-- Background Glows -->
+      <div class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-cyan-500/10 blur-3xl"></div>
+      <div class="pointer-events-none absolute top-1/2 -right-24 w-96 h-96 rounded-full bg-emerald-500/10 blur-3xl"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="max-w-4xl mx-auto text-center">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-cyan-300 text-xs sm:text-sm font-medium mb-6">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Pusat Jual Beli Laptop, PC Rakitan &amp; Service Terpercaya di Jakarta
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+            Solusi Lengkap <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-emerald-400">Jual Beli &amp; Service</span> Komputer Bergaransi
+          </h1>
+
+          <p class="mt-6 text-base sm:text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed">
+            Temukan laptop baru &amp; second berkualitas tinggi, rakit PC impian Anda, jual atau tukar tambah perangkat lama, hingga perbaikan cepat dengan estimasi biaya transparan dan pantauan real-time.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+            <a href="#katalog" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 font-bold text-sm sm:text-base shadow-lg shadow-cyan-500/20 transition-all">
+              <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+              Belanja Katalog
+            </a>
+            <a href="#service" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white font-semibold text-sm sm:text-base transition-all">
+              <i data-lucide="wrench" class="w-5 h-5 text-cyan-400"></i>
+              Estimasi &amp; Booking Service
+            </a>
+            <a href="#trade-in" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-slate-900/60 hover:bg-slate-800 border border-emerald-500/30 text-emerald-300 font-semibold text-sm sm:text-base transition-all">
+              <i data-lucide="repeat" class="w-5 h-5"></i>
+              Jual / Tukar Tambah
+            </a>
+          </div>
+        </div>
+
+        <!-- Highlight Keunggulan -->
+        <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-cyan-500/40 transition-colors">
+            <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 mb-4">
+              <i data-lucide="shield-check" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white">Garansi Resmi &amp; Toko</h3>
+            <p class="mt-2 text-sm text-slate-400 leading-relaxed">
+              Setiap unit baru bergaransi resmi, unit second &amp; hasil service dilindungi garansi toko hingga 90 hari.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-emerald-500/40 transition-colors">
+            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mb-4">
+              <i data-lucide="award" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white">Teknisi Bersertifikat</h3>
+            <p class="mt-2 text-sm text-slate-400 leading-relaxed">
+              Ditangani langsung oleh teknisi hardware &amp; software berpengalaman dengan peralatan diagnostik standar industri.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-cyan-500/40 transition-colors">
+            <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 mb-4">
+              <i data-lucide="receipt" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white">Transparan Tanpa Biaya Tersembunyi</h3>
+            <p class="mt-2 text-sm text-slate-400 leading-relaxed">
+              Estimasi biaya disetujui sebelum pengerjaan. Anda bisa melacak progres perbaikan kapan saja lewat Kode Tiket.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== KATALOG JUAL BELI ==================== -->
+    <section id="katalog" class="py-16 sm:py-24 border-t border-slate-800/80 bg-slate-900/30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-cyan-400">Katalog Produk</span>
+            <h2 class="mt-2 text-2xl sm:text-4xl font-extrabold text-white">Laptop, PC Rakitan &amp; Sparepart</h2>
+            <p class="mt-2 text-slate-400 text-sm sm:text-base max-w-2xl">
+              Semua unit telah melewati uji kualitas (QC) 25 titik. Siap pakai untuk kerja, kuliah, desain, maupun gaming.
+            </p>
+          </div>
+          <div class="text-sm text-slate-400">
+            Menampilkan <span id="productCount" class="font-bold text-white">8</span> produk tersedia
+          </div>
+        </div>
+
+        <!-- Filter, Search & Sort Controls -->
+        <div class="p-4 sm:p-5 rounded-2xl bg-slate-900/90 border border-slate-800 mb-8 space-y-4">
+          <div class="flex flex-col lg:flex-row gap-4 justify-between">
+            <!-- Category Filter Buttons -->
+            <div id="categoryFilters" class="flex flex-wrap gap-2">
+              <button data-category="Semua" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cyan-500 text-slate-950 transition-all">Semua</button>
+              <button data-category="Laptop Baru" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all">Laptop Baru</button>
+              <button data-category="Laptop Second" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all">Laptop Second</button>
+              <button data-category="PC Rakitan" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all">PC Rakitan</button>
+              <button data-category="Sparepart" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all">Sparepart</button>
+            </div>
+
+            <!-- Search & Sort -->
+            <div class="flex flex-col sm:flex-row gap-3">
+              <div class="relative flex-1 sm:w-64">
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input
+                  id="searchInput"
+                  type="text"
+                  placeholder="Cari laptop, SSD, RTX..."
+                  class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 transition-colors"
+                />
+              </div>
+              <select
+                id="sortSelect"
+                class="px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-500 transition-colors"
+              >
+                <option value="default">Urutkan: Default</option>
+                <option value="price-asc">Harga: Terendah</option>
+                <option value="price-desc">Harga: Tertinggi</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Rendered dynamically by JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyCatalog" class="hidden text-center py-14 px-4 rounded-2xl bg-slate-900/50 border border-slate-800">
+          <i data-lucide="package-search" class="w-12 h-12 text-slate-500 mx-auto mb-3"></i>
+          <h3 class="text-lg font-bold text-white">Produk tidak ditemukan</h3>
+          <p class="text-sm text-slate-400 mt-1">Coba kata kunci lain atau ubah filter kategori Anda.</p>
+          <button id="resetFilterBtn" type="button" class="mt-4 px-4 py-2 rounded-xl bg-cyan-500 text-slate-950 text-sm font-bold hover:bg-cyan-400 transition-colors">
+            Reset Filter
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LAYANAN SERVICE & KALKULATOR BOOKING ==================== -->
+    <section id="service" class="py-16 sm:py-24 border-t border-slate-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Layanan Service Profesional</span>
+          <h2 class="mt-2 text-2xl sm:text-4xl font-extrabold text-white">Estimasi Biaya &amp; Booking Service</h2>
+          <p class="mt-3 text-slate-400 text-sm sm:text-base">
+            Pilih perangkat dan jenis perbaikan di bawah ini untuk melihat estimasi biaya dan waktu pengerjaan secara instan, lalu buat tiket booking online.
+          </p>
+        </div>
+
+        <!-- Daftar Layanan Ringkas -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-12">
+          <div class="p-5 rounded-2xl bg-slate-900/70 border border-slate-800 flex items-start gap-4">
+            <div class="p-2.5 rounded-xl bg-cyan-500/10 text-cyan-400 shrink-0"><i data-lucide="hard-drive-download" class="w-5 h-5"></i></div>
+            <div>
+              <h3 class="font-bold text-white text-sm sm:text-base">Install Ulang OS &amp; Driver</h3>
+              <p class="text-xs text-slate-400 mt-1">Windows 10/11, macOS, Linux lengkap driver resmi &amp; aplikasi standar.</p>
+            </div>
+          </div>
+          <div class="p-5 rounded-2xl bg-slate-900/70 border border-slate-800 flex items-start gap-4">
+            <div class="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-400 shrink-0"><i data-lucide="wind" class="w-5 h-5"></i></div>
+            <div>
+              <h3 class="font-bold text-white text-sm sm:text-base">Deep Cleaning &amp; Thermal Paste</h3>
+              <p class="text-xs text-slate-400 mt-1">Bersihkan debu heatsink/fan &amp; repaste premium agar suhu tetap dingin.</p>
+            </div>
+          </div>
+          <div class="p-5 rounded-2xl bg-slate-900/70 border border-slate-800 flex items-start gap-4">
+            <div class="p-2.5 rounded-xl bg-cyan-500/10 text-cyan-400 shrink-0"><i data-lucide="memory-stick" class="w-5 h-5"></i></div>
+            <div>
+              <h3 class="font-bold text-white text-sm sm:text-base">Upgrade SSD / RAM</h3>
+              <p class="text-xs text-slate-400 mt-1">Pemasangan + migrasi OS/data aman tanpa kehilangan file penting.</p>
+            </div>
+          </div>
+          <div class="p-5 rounded-2xl bg-slate-900/70 border border-slate-800 flex items-start gap-4">
+            <div class="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-400 shrink-0"><i data-lucide="monitor-smartphone" class="w-5 h-5"></i></div>
+            <div>
+              <h3 class="font-bold text-white text-sm sm:text-base">Ganti LCD / Keyboard / Baterai</h3>
+              <p class="text-xs text-slate-400 mt-1">Sparepart original &amp; OEM grade A dengan garansi penggantian.</p>
+            </div>
+          </div>
+          <div class="p-5 rounded-2xl bg-slate-900/70 border border-slate-800 flex items-start gap-4">
+            <div class="p-2.5 rounded-xl bg-cyan-500/10 text-cyan-400 shrink-0"><i data-lucide="circuit-board" class="w-5 h-5"></i></div>
+            <div>
+              <h3 class="font-bold text-white text-sm sm:text-base">Service Motherboard / Mati Total</h3>
+              <p class="text-xs text-slate-400 mt-1">Perbaikan jalur IC power, short circuit, hingga chipset dengan mikroskop.</p>
+            </div>
+          </div>
+          <div class="p-5 rounded-2xl bg-slate-900/70 border border-slate-800 flex items-start gap-4">
+            <div class="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-400 shrink-0"><i data-lucide="pc-case" class="w-5 h-5"></i></div>
+            <div>
+              <h3 class="font-bold text-white text-sm sm:text-base">Rakit PC Custom</h3>
+              <p class="text-xs text-slate-400 mt-1">Jasa rakit, cable management rapi, update BIOS, &amp; stress test.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Calculator & Booking Form -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Left: Kalkulator Pilihan Layanan -->
+          <div class="lg:col-span-7 p-6 sm:p-8 rounded-3xl bg-slate-900/80 border border-slate-800">
+            <h3 class="text-xl font-bold text-white flex items-center gap-2">
+              <i data-lucide="calculator" class="w-5 h-5 text-cyan-400"></i>
+              1. Pilih Perangkat &amp; Layanan
+            </h3>
+
+            <!-- Tipe Perangkat -->
+            <div class="mt-5">
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2.5">Tipe Perangkat</label>
+              <div class="grid grid-cols-2 gap-3">
+                <label class="cursor-pointer">
+                  <input type="radio" name="deviceType" value="Laptop" checked class="peer sr-only" />
+                  <div class="p-3.5 rounded-xl border border-slate-700 bg-slate-950 peer-checked:border-cyan-500 peer-checked:bg-cyan-500/10 text-center transition-all">
+                    <i data-lucide="laptop" class="w-5 h-5 mx-auto mb-1 text-cyan-400"></i>
+                    <span class="text-sm font-semibold text-white">Laptop / MacBook</span>
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="deviceType" value="PC Desktop" class="peer sr-only" />
+                  <div class="p-3.5 rounded-xl border border-slate-700 bg-slate-950 peer-checked:border-cyan-500 peer-checked:bg-cyan-500/10 text-center transition-all">
+                    <i data-lucide="monitor" class="w-5 h-5 mx-auto mb-1 text-emerald-400"></i>
+                    <span class="text-sm font-semibold text-white">PC Desktop / AIO</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Checklist Layanan -->
+            <div class="mt-6">
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2.5">Centang Layanan / Keluhan</label>
+              <div id="serviceChecklist" class="space-y-2.5">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+
+            <!-- Live Estimation Box -->
+            <div class="mt-6 p-5 rounded-2xl bg-gradient-to-br from-slate-950 to-slate-900 border border-cyan-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <span class="text-xs text-slate-400">Total Estimasi Biaya</span>
+                <div id="estServicePrice" class="text-2xl sm:text-3xl font-extrabold text-cyan-400">Rp 0</div>
+              </div>
+              <div class="sm:text-right">
+                <span class="text-xs text-slate-400">Estimasi Waktu Pengerjaan</span>
+                <div id="estServiceTime" class="text-base sm:text-lg font-bold text-emerald-400">-</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Form Booking Service -->
+          <div class="lg:col-span-5 p-6 sm:p-8 rounded-3xl bg-slate-900/80 border border-slate-800">
+            <h3 class="text-xl font-bold text-white flex items-center gap-2">
+              <i data-lucide="calendar-check" class="w-5 h-5 text-emerald-400"></i>
+              2. Form Booking Service
+            </h3>
+            <p class="text-xs text-slate-400 mt-1">Isi data diri Anda untuk mendapatkan Kode Tiket Service prioritas.</p>
+
+            <form id="bookingForm" class="mt-5 space-y-4">
+              <div>
+                <label for="bookName" class="block text-xs font-semibold text-slate-300 mb-1.5">Nama Lengkap *</label>
+                <input id="bookName" type="text" required placeholder="Contoh: Budi Santoso" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500" />
+              </div>
+
+              <div>
+                <label for="bookPhone" class="block text-xs font-semibold text-slate-300 mb-1.5">Nomor HP / WhatsApp *</label>
+                <input id="bookPhone" type="tel" required placeholder="Contoh: 081234567890" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500" />
+              </div>
+
+              <div>
+                <label for="bookDevice" class="block text-xs font-semibold text-slate-300 mb-1.5">Merk &amp; Tipe Perangkat *</label>
+                <input id="bookDevice" type="text" required placeholder="Contoh: ASUS ROG Strix G15 / ThinkPad X1" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500" />
+              </div>
+
+              <div>
+                <label for="bookNotes" class="block text-xs font-semibold text-slate-300 mb-1.5">Keluhan Tambahan (Opsional)</label>
+                <textarea id="bookNotes" rows="3" placeholder="Ceritakan gejala kerusakan, misal: sering overheat saat render atau layar bergaris..." class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500"></textarea>
+              </div>
+
+              <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 font-bold text-sm sm:text-base shadow-lg shadow-cyan-500/20 transition-all flex items-center justify-center gap-2">
+                <i data-lucide="ticket" class="w-5 h-5"></i>
+                Buat Tiket Booking Service
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CEK STATUS SERVICE ==================== -->
+    <section id="cek-service" class="py-16 sm:py-24 border-t border-slate-800/80 bg-slate-900/30">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-cyan-400">Pelacakan Real-Time</span>
+          <h2 class="mt-2 text-2xl sm:text-4xl font-extrabold text-white">Cek Status Service</h2>
+          <p class="mt-3 text-slate-400 text-sm sm:text-base">
+            Masukkan Kode Tiket Service Anda untuk memantau tahapan pengerjaan, catatan teknisi, dan rincian biaya.
+          </p>
+        </div>
+
+        <!-- Search Box -->
+        <div class="p-6 sm:p-8 rounded-3xl bg-slate-900/90 border border-slate-800">
+          <form id="trackForm" class="flex flex-col sm:flex-row gap-3">
+            <div class="relative flex-1">
+              <i data-lucide="hash" class="w-5 h-5 text-slate-500 absolute left-4 top-1/2 -translate-y-1/2"></i>
+              <input
+                id="ticketInput"
+                type="text"
+                placeholder="Masukkan Kode Tiket (misal: SRV-2026-1001)"
+                class="w-full pl-11 pr-4 py-3.5 rounded-xl bg-slate-950 border border-slate-700 text-sm sm:text-base text-white uppercase placeholder:normal-case placeholder-slate-500 focus:outline-none focus:border-cyan-500"
+              />
+            </div>
+            <button type="submit" class="px-7 py-3.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm sm:text-base transition-colors flex items-center justify-center gap-2">
+              <i data-lucide="search" class="w-4 h-4"></i>
+              Lacak Status
+            </button>
+          </form>
+
+          <!-- Quick Demo Tickets -->
+          <div class="mt-4 flex flex-wrap items-center gap-2 text-xs text-slate-400">
+            <span>Coba contoh tiket:</span>
+            <button type="button" data-demo-ticket="SRV-2026-1001" class="demo-ticket-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 font-mono font-semibold transition-colors">
+              SRV-2026-1001 (Pengerjaan)
+            </button>
+            <button type="button" data-demo-ticket="SRV-2026-1002" class="demo-ticket-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 font-mono font-semibold transition-colors">
+              SRV-2026-1002 (Siap Diambil)
+            </button>
+          </div>
+
+          <!-- Tracking Result Container -->
+          <div id="trackResult" class="hidden mt-8 pt-8 border-t border-slate-800">
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- Tracking Not Found -->
+          <div id="trackNotFound" class="hidden mt-6 p-5 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-sm flex items-center gap-3">
+            <i data-lucide="alert-circle" class="w-5 h-5 shrink-0"></i>
+            <span>Kode tiket tidak ditemukan. Pastikan penulisan benar (contoh: <strong class="font-mono">SRV-2026-1001</strong>) atau buat booking baru di atas.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== KALKULATOR JUAL / TUKAR TAMBAH ==================== -->
+    <section id="trade-in" class="py-16 sm:py-24 border-t border-slate-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Left Info -->
+          <div class="lg:col-span-5">
+            <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Jual Cepat &amp; Tukar Tambah</span>
+            <h2 class="mt-2 text-2xl sm:text-4xl font-extrabold text-white">Taksir Harga Laptop / PC Bekas Anda</h2>
+            <p class="mt-4 text-slate-400 text-sm sm:text-base leading-relaxed">
+              Ingin upgrade ke spesifikasi lebih tinggi atau jual cepat unit lama? Gunakan kalkulator taksiran instan kami untuk mengetahui estimasi harga beli atau nilai tukar tambah dari JawaTech Computer.
+            </p>
+            <ul class="mt-6 space-y-3 text-sm text-slate-300">
+              <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 shrink-0"></i> Pencairan dana instan (Tunai / Transfer)</li>
+              <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 shrink-0"></i> Bisa tukar tambah dengan unit baru atau second</li>
+              <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 shrink-0"></i> Pengecekan fisik transparan di toko (15 menit)</li>
+            </ul>
+          </div>
+
+          <!-- Right Calculator Card -->
+          <div class="lg:col-span-7 p-6 sm:p-8 rounded-3xl bg-slate-900/90 border border-slate-800">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="tiDevice" class="block text-xs font-semibold text-slate-300 mb-1.5">Jenis Perangkat</label>
+                <select id="tiDevice" class="ti-input w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-500">
+                  <option value="Laptop">Laptop</option>
+                  <option value="PC Desktop">PC Desktop</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="tiCpu" class="block text-xs font-semibold text-slate-300 mb-1.5">Prosesor</label>
+                <select id="tiCpu" class="ti-input w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-500">
+                  <option value="i3">Intel Core i3 / Ryzen 3</option>
+                  <option value="i5" selected>Intel Core i5 / Ryzen 5</option>
+                  <option value="i7">Intel Core i7 / Ryzen 7</option>
+                  <option value="apple">Apple M-Series (M1/M2/M3)</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="tiRam" class="block text-xs font-semibold text-slate-300 mb-1.5">Kapasitas RAM</label>
+                <select id="tiRam" class="ti-input w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-500">
+                  <option value="4">4 GB</option>
+                  <option value="8" selected>8 GB</option>
+                  <option value="16">16 GB</option>
+                  <option value="32">32 GB+</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="tiStorage" class="block text-xs font-semibold text-slate-300 mb-1.5">Storage</label>
+                <select id="tiStorage" class="ti-input w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-500">
+                  <option value="hdd">HDD 500GB / 1TB</option>
+                  <option value="ssd256">SSD 256GB</option>
+                  <option value="ssd512" selected>SSD 512GB</option>
+                  <option value="ssd1tb">SSD 1TB+</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="tiCondition" class="block text-xs font-semibold text-slate-300 mb-1.5">Kondisi Fisik &amp; Fungsi</label>
+                <select id="tiCondition" class="ti-input w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-500">
+                  <option value="mulus">Mulus (Like New, Normal 100%)</option>
+                  <option value="lecet" selected>Lecet Pemakaian Wajar (Normal)</option>
+                  <option value="minus">Ada Minus (Baterai Drop / Layar / dll)</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="tiCompleteness" class="block text-xs font-semibold text-slate-300 mb-1.5">Kelengkapan</label>
+                <select id="tiCompleteness" class="ti-input w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-500">
+                  <option value="fullset" selected>Fullset (Unit, Charger, Dus)</option>
+                  <option value="charger">Unit + Charger Original</option>
+                  <option value="batangan">Batangan (Unit Saja)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Result Box -->
+            <div class="mt-6 p-5 rounded-2xl bg-slate-950 border border-emerald-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <span class="text-xs text-slate-400">Estimasi Harga Beli / Tukar Tambah</span>
+                <div id="tradeInResult" class="text-xl sm:text-2xl font-extrabold text-emerald-400 mt-0.5">Rp 0 - Rp 0</div>
+                <span class="text-[11px] text-slate-500">*Harga final ditentukan setelah pengecekan fisik di toko.</span>
+              </div>
+              <button
+                id="submitTradeInBtn"
+                type="button"
+                class="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition-colors shrink-0 flex items-center justify-center gap-2"
+              >
+                <i data-lucide="send" class="w-4 h-4"></i>
+                Ajukan Penawaran
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TESTIMONI PELANGGAN ==================== -->
+    <section class="py-16 sm:py-24 border-t border-slate-800/80 bg-slate-900/30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-widest text-cyan-400">Testimoni</span>
+          <h2 class="mt-2 text-2xl sm:text-4xl font-extrabold text-white">Dipercaya Ribuan Pelanggan</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="p-6 rounded-2xl bg-slate-900/80 border border-slate-800">
+            <div class="flex items-center gap-1 text-amber-400 mb-3">
+              <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+            </div>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              "Beli ThinkPad second di JawaTech kondisinya mulus banget seperti baru. Dikasih garansi toko juga, dan kemarin sempat upgrade SSD langsung ditunggu cuma 30 menit!"
+            </p>
+            <div class="mt-5 flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-cyan-500/20 text-cyan-300 font-bold flex items-center justify-center text-sm">RA</div>
+              <div>
+                <div class="text-sm font-bold text-white">Rizky Aditya</div>
+                <div class="text-xs text-slate-400">Software Engineer</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-slate-900/80 border border-slate-800">
+            <div class="flex items-center gap-1 text-amber-400 mb-3">
+              <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+            </div>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              "Laptop kerja sempat mati total, takut data hilang. Ternyata teknisi JawaTech transparan banget, bisa cek status lewat tiket online. Sekarang nyala normal dan data aman!"
+            </p>
+            <div class="mt-5 flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-emerald-500/20 text-emerald-300 font-bold flex items-center justify-center text-sm">DN</div>
+              <div>
+                <div class="text-sm font-bold text-white">Dina Novita</div>
+                <div class="text-xs text-slate-400">Arsitek &amp; Desainer 3D</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-slate-900/80 border border-slate-800">
+            <div class="flex items-center gap-1 text-amber-400 mb-3">
+              <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+            </div>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              "Tukar tambah laptop lama ke PC rakitan RTX 4060 di sini prosesnya cepat dan harga taksirannya sangat masuk akal. Cable management rakitannya super rapi!"
+            </p>
+            <div class="mt-5 flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-cyan-500/20 text-cyan-300 font-bold flex items-center justify-center text-sm">FH</div>
+              <div>
+                <div class="text-sm font-bold text-white">Fajar Hidayat</div>
+                <div class="text-xs text-slate-400">Content Creator</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FAQ ACCORDION ==================== -->
+    <section id="faq" class="py-16 sm:py-24 border-t border-slate-800/80">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">FAQ</span>
+          <h2 class="mt-2 text-2xl sm:text-4xl font-extrabold text-white">Pertanyaan yang Sering Diajukan</h2>
+        </div>
+
+        <div id="faqList" class="space-y-3">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-slate-800 bg-slate-950 pt-14 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-slate-800/80">
+        <div>
+          <div class="flex items-center gap-2.5 mb-4">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 to-emerald-500 flex items-center justify-center">
+              <i data-lucide="cpu" class="w-5 h-5 text-slate-950"></i>
+            </div>
+            <span class="text-lg font-extrabold text-white">Jawa<span class="text-cyan-400">Tech</span> Computer</span>
+          </div>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Mitra teknologi terpercaya untuk jual beli laptop &amp; PC bergaransi, rakit PC custom, serta layanan service profesional di Jakarta.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-sm font-bold uppercase tracking-wider text-white mb-4">Alamat Toko</h4>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Jl. Raya Jatinegara Timur No. 88, Lantai 2<br />
+            Jakarta Timur, DKI Jakarta 13310
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-sm font-bold uppercase tracking-wider text-white mb-4">Jam Operasional</h4>
+          <ul class="text-sm text-slate-400 space-y-1.5">
+            <li>Senin - Jumat: 09.00 - 20.00 WIB</li>
+            <li>Sabtu: 09.00 - 18.00 WIB</li>
+            <li>Minggu / Libur: 10.00 - 16.00 WIB</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-sm font-bold uppercase tracking-wider text-white mb-4">Kontak &amp; Sosial Media</h4>
+          <ul class="text-sm text-slate-400 space-y-2">
+            <li class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-cyan-400"></i> 0812-9000-2026 (WhatsApp)</li>
+            <li class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4 text-cyan-400"></i> halo@JawaTechcomputer.id</li>
+          </ul>
+          <div class="flex items-center gap-2.5 mt-4">
+            <a href="#beranda" aria-label="Instagram" class="p-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-cyan-400 transition-colors"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+            <a href="#beranda" aria-label="YouTube" class="p-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-cyan-400 transition-colors"><i data-lucide="youtube" class="w-4 h-4"></i></a>
+            <a href="#beranda" aria-label="Facebook" class="p-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-cyan-400 transition-colors"><i data-lucide="facebook" class="w-4 h-4"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+        <p>&copy; 2026 JawaTech Computer. Seluruh hak cipta dilindungi.</p>
+        <p>Dibuat dengan standar kualitas tinggi untuk kenyamanan pelanggan.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== SLIDE-OVER KERANJANG BELANJA ==================== -->
+  <div id="cartOverlay" class="fixed inset-0 z-50 hidden">
+    <div id="cartBackdrop" class="absolute inset-0 bg-slate-950/75 backdrop-blur-sm"></div>
+    <aside class="absolute right-0 top-0 h-full w-full max-w-md bg-slate-900 border-l border-slate-800 shadow-2xl flex flex-col">
+      <!-- Header -->
+      <div class="p-5 border-b border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="shopping-cart" class="w-5 h-5 text-cyan-400"></i>
+          <h3 class="text-lg font-bold text-white">Keranjang Belanja</h3>
+        </div>
+        <button id="closeCartBtn" type="button" class="p-2 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white transition-colors" aria-label="Tutup Keranjang">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Cart Items -->
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-3">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Footer -->
+      <div class="p-5 border-t border-slate-800 bg-slate-950/60 space-y-4">
+        <div class="space-y-1.5 text-sm">
+          <div class="flex justify-between text-slate-400">
+            <span>Subtotal</span>
+            <span id="cartSubtotal" class="font-semibold text-white">Rp 0</span>
+          </div>
+          <div class="flex justify-between text-base font-bold text-white pt-2 border-t border-slate-800">
+            <span>Total</span>
+            <span id="cartTotal" class="text-cyan-400">Rp 0</span>
+          </div>
+        </div>
+        <button id="checkoutBtn" type="button" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 font-bold text-sm transition-all flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed">
+          <i data-lucide="message-circle" class="w-5 h-5"></i>
+          Checkout &amp; Ringkasan Pesanan
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==================== GLOBAL MODAL (Checkout / Booking / Trade-In) ==================== -->
+  <div id="appModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div id="modalBackdrop" class="absolute inset-0 bg-slate-950/80 backdrop-blur-sm"></div>
+    <div class="relative w-full max-w-lg rounded-3xl bg-slate-900 border border-slate-700 shadow-2xl overflow-hidden">
+      <div class="p-5 border-b border-slate-800 flex items-center justify-between">
+        <h3 id="modalTitle" class="text-lg font-bold text-white">Informasi</h3>
+        <button id="closeModalBtn" type="button" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="modalBody" class="p-6 text-sm text-slate-300 max-h-[75vh] overflow-y-auto">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-[calc(100%-2.5rem)] pointer-events-none"></div>
+
+  <!-- ==================== VANILLA JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // =========================================================================
+    // 1. DATA MASTER (PRODUK, LAYANAN, TIKET DUMMY, FAQ)
+    // =========================================================================
+    const PRODUCTS = [
+      {
+        id: 'p1',
+        name: 'ASUS Vivobook 14 OLED (A1405)',
+        category: 'Laptop Baru',
+        condition: 'Baru',
+        specs: 'Core i5-13500H • 16GB RAM • 512GB NVMe • Layar OLED',
+        price: 10499000,
+        image: 'https://placehold.co/600x400/0f172a/22d3ee?text=ASUS+Vivobook+14+OLED',
+      },
+      {
+        id: 'p2',
+        name: 'Lenovo ThinkPad T14 Gen 2',
+        category: 'Laptop Second',
+        condition: 'Second Mulus',
+        specs: 'Core i5-1145G7 • 16GB RAM • 512GB SSD • Garansi 90 Hari',
+        price: 6850000,
+        image: 'https://placehold.co/600x400/0f172a/34d399?text=ThinkPad+T14+Gen+2',
+      },
+      {
+        id: 'p3',
+        name: 'MacBook Air M2 13" 2022',
+        category: 'Laptop Second',
+        condition: 'Second Mulus',
+        specs: 'Apple M2 • 8GB Unified • 256GB SSD • BH 94% Fullset',
+        price: 12900000,
+        image: 'https://placehold.co/600x400/0f172a/34d399?text=MacBook+Air+M2',
+      },
+      {
+        id: 'p4',
+        name: 'Lenovo LOQ 15 Gaming RTX 4050',
+        category: 'Laptop Baru',
+        condition: 'Baru',
+        specs: 'Ryzen 5 7640HS • 16GB DDR5 • RTX 4050 6GB • 144Hz',
+        price: 14750000,
+        image: 'https://placehold.co/600x400/0f172a/22d3ee?text=Lenovo+LOQ+15+RTX',
+      },
+      {
+        id: 'p5',
+        name: 'PC Rakitan JawaGaming Pro RTX 4060',
+        category: 'PC Rakitan',
+        condition: 'Baru',
+        specs: 'i5-13400F • RTX 4060 8GB • 16GB DDR5 • 1TB NVMe • 650W',
+        price: 13800000,
+        image: 'https://placehold.co/600x400/0f172a/38bdf8?text=PC+JawaGaming+RTX4060',
+      },
+      {
+        id: 'p6',
+        name: 'PC Rakitan JawaCreator Editing',
+        category: 'PC Rakitan',
+        condition: 'Baru',
+        specs: 'Ryzen 7 7700X • RTX 4070 12GB • 32GB DDR5 • 1TB Gen4',
+        price: 22500000,
+        image: 'https://placehold.co/600x400/0f172a/38bdf8?text=PC+JawaCreator+Pro',
+      },
+      {
+        id: 'p7',
+        name: 'Samsung 990 EVO 1TB NVMe M.2',
+        category: 'Sparepart',
+        condition: 'Baru',
+        specs: 'PCIe Gen4 x4 • Read up to 5000MB/s • Garansi Resmi 5 Thn',
+        price: 1350000,
+        image: 'https://placehold.co/600x400/0f172a/a78bfa?text=Samsung+990+EVO+1TB',
+      },
+      {
+        id: 'p8',
+        name: 'Kingston FURY Impact 16GB DDR5',
+        category: 'Sparepart',
+        condition: 'Baru',
+        specs: 'SODIMM Laptop • 4800MHz CL38 • Garansi Lifetime',
+        price: 890000,
+        image: 'https://placehold.co/600x400/0f172a/a78bfa?text=RAM+16GB+DDR5',
+      },
+    ];
+
+    const SERVICES = [
+      { id: 's1', name: 'Install Ulang OS & Driver Lengkap', price: 150000, hours: 2 },
+      { id: 's2', name: 'Deep Cleaning & Ganti Thermal Paste', price: 175000, hours: 2 },
+      { id: 's3', name: 'Jasa Upgrade SSD / RAM (+ Migrasi OS)', price: 125000, hours: 1.5 },
+      { id: 's4', name: 'Ganti LCD / Keyboard / Baterai (Jasa + Estimasi Part)', price: 650000, hours: 4 },
+      { id: 's5', name: 'Service Motherboard / Mati Total', price: 550000, hours: 24 },
+      { id: 's6', name: 'Jasa Rakit PC Custom & Cable Management', price: 250000, hours: 3 },
+    ];
+
+    const DEFAULT_TICKETS = {
+      'SRV-2026-1001': {
+        code: 'SRV-2026-1001',
+        customer: 'Andi Pratama',
+        deviceType: 'Laptop',
+        deviceName: 'ASUS TUF Gaming F15',
+        services: ['Deep Cleaning & Ganti Thermal Paste', 'Service Motherboard / Mati Total'],
+        step: 3, // 1: Diterima, 2: Diagnosa, 3: Pengerjaan, 4: QC, 5: Siap Diambil
+        technicianNote: 'IC Power 3.3V ditemukan short. Sedang dilakukan penggantian komponen dan pembersihan heatsink.',
+        estimatedCost: 725000,
+        updatedAt: 'Hari ini, 08:45 WIB',
+      },
+      'SRV-2026-1002': {
+        code: 'SRV-2026-1002',
+        customer: 'Siti Rahmawati',
+        deviceType: 'Laptop',
+        deviceName: 'MacBook Pro 13 M1',
+        services: ['Ganti LCD / Keyboard / Baterai (Jasa + Estimasi Part)', 'Install Ulang OS & Driver Lengkap'],
+        step: 5,
+        technicianNote: 'Baterai baru telah terpasang dan lulus uji kalibrasi & Quality Control. Unit siap diambil di toko.',
+        estimatedCost: 800000,
+        updatedAt: 'Kemarin, 17:15 WIB',
+      },
+    };
+
+    const FAQS = [
+      {
+        q: 'Apakah laptop second di JawaTech Computer bergaransi?',
+        a: 'Ya! Seluruh laptop second kami telah melewati pengecekan 25 titik dan dilindungi garansi toko 90 hari (hardware & software) sehingga Anda belanja dengan tenang.',
+      },
+      {
+        q: 'Berapa lama proses pengerjaan service laptop atau PC?',
+        a: 'Untuk service ringan seperti install ulang, deep cleaning, atau upgrade SSD/RAM biasanya selesai dalam 1-3 jam (bisa ditunggu). Untuk perbaikan motherboard memakan waktu 1-3 hari kerja.',
+      },
+      {
+        q: 'Apakah data saya aman saat melakukan service?',
+        a: 'Privasi dan keamanan data pelanggan adalah prioritas utama kami. Kami tidak akan menghapus data tanpa persetujuan Anda, namun kami tetap menyarankan backup mandiri untuk berjaga-jaga.',
+      },
+      {
+        q: 'Bagaimana prosedur jual atau tukar tambah laptop bekas?',
+        a: 'Anda cukup mengecek estimasi harga di kalkulator Tukar Tambah di atas, lalu bawa unit beserta kelengkapannya ke toko kami. Setelah pengecekan 15 menit, dana bisa langsung cair atau dipotong untuk pembelian unit baru.',
+      },
+      {
+        q: 'Apakah bisa pesan PC Rakitan sesuai budget khusus?',
+        a: 'Tentu bisa! Hubungi tim kami atau booking layanan Rakit PC Custom, sebutkan budget dan kebutuhan Anda (gaming, editing, kantor), kami akan buatkan daftar spesifikasi paling optimal.',
+      },
+    ];
+
+    // =========================================================================
+    // 2. STATE & HELPERS
+    // =========================================================================
+    const STORAGE_CART_KEY = 'JawaTech_cart_v1';
+    const STORAGE_TICKETS_KEY = 'JawaTech_tickets_v1';
+
+    let activeCategory = 'Semua';
+    let searchQuery = '';
+    let sortBy = 'default';
+    let cart = [];
+    let tickets = {};
+
+    const formatRupiah = (num) => {
+      return new Intl.NumberFormat('id-ID', {
+        style: 'currency',
+        currency: 'IDR',
+        minimumFractionDigits: 0,
+      }).format(num);
+    };
+
+    const loadState = () => {
+      try {
+        const savedCart = localStorage.getItem(STORAGE_CART_KEY);
+        cart = savedCart ? JSON.parse(savedCart) : [];
+      } catch (e) {
+        cart = [];
+      }
+
+      try {
+        const savedTickets = localStorage.getItem(STORAGE_TICKETS_KEY);
+        const parsedTickets = savedTickets ? JSON.parse(savedTickets) : {};
+        tickets = { ...DEFAULT_TICKETS, ...parsedTickets };
+      } catch (e) {
+        tickets = { ...DEFAULT_TICKETS };
+      }
+    };
+
+    const saveCart = () => {
+      try {
+        localStorage.setItem(STORAGE_CART_KEY, JSON.stringify(cart));
+      } catch (e) {
+        console.error('Gagal menyimpan keranjang:', e);
+      }
+    };
+
+    const saveTicket = (ticketObj) => {
+      tickets[ticketObj.code] = ticketObj;
+      try {
+        localStorage.setItem(STORAGE_TICKETS_KEY, JSON.stringify(tickets));
+      } catch (e) {
+        console.error('Gagal menyimpan tiket:', e);
+      }
+    };
+
+    // Toast Notification
+    const showToast = (message, type = 'success') => {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const colorClass =
+        type === 'error'
+          ? 'bg-rose-950/95 border-rose-500/50 text-rose-100'
+          : 'bg-slate-900/95 border-emerald-500/50 text-slate-100';
+      const iconName = type === 'error' ? 'alert-circle' : 'check-circle-2';
+      const iconColor = type === 'error' ? 'text-rose-400' : 'text-emerald-400';
+
+      toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3.5 rounded-2xl border shadow-xl backdrop-blur-md text-sm font-medium transition-all duration-300 translate-y-2 opacity-0 ${colorClass}`;
+      toast.innerHTML = `<i data-lucide="${iconName}" class="w-5 h-5 shrink-0 ${iconColor}"></i><span>${message}</span>`;
+
+      container.appendChild(toast);
+      lucide.createIcons({ attrs: {}, nameAttr: 'data-lucide' });
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    };
+
+    // Copy to clipboard (Iframe-safe)
+    const copyText = (text) => {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Berhasil disalin ke clipboard!');
+      } catch (e) {
+        showToast('Gagal menyalin teks.', 'error');
+      }
+      document.body.removeChild(textarea);
+    };
+
+    // Modal Helper
+    const openModal = (title, htmlContent) => {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').innerHTML = htmlContent;
+      const modal = document.getElementById('appModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    };
+
+    const closeModal = () => {
+      const modal = document.getElementById('appModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    // =========================================================================
+    // 3. KATALOG PRODUK & FILTERING
+    // =========================================================================
+    const renderProducts = () => {
+      const grid = document.getElementById('productGrid');
+      const emptyState = document.getElementById('emptyCatalog');
+      const countEl = document.getElementById('productCount');
+
+      let filtered = PRODUCTS.filter((p) => {
+        const matchCat = activeCategory === 'Semua' || p.category === activeCategory;
+        const q = searchQuery.toLowerCase().trim();
+        const matchSearch =
+          !q ||
+          p.name.toLowerCase().includes(q) ||
+          p.specs.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      if (sortBy === 'price-asc') {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (sortBy === 'price-desc') {
+        filtered.sort((a, b) => b.price - a.price);
+      }
+
+      countEl.textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered
+        .map((p) => {
+          const badgeStyle =
+            p.condition === 'Baru'
+              ? 'bg-cyan-500/20 text-cyan-300 border-cyan-500/30'
+              : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30';
+
+          return `
+            <article class="group rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-cyan-500/50 overflow-hidden flex flex-col transition-all hover:-translate-y-1 shadow-lg shadow-black/20">
+              <div class="relative aspect-[3/2] bg-slate-950 overflow-hidden">
+                <img
+                  src="${p.image}"
+                  alt="${p.name}"
+                  loading="lazy"
+                  onerror="this.src='https://placehold.co/600x400/0f172a/94a3b8?text=JawaTech+Product'"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                />
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-[11px] font-bold border backdrop-blur-md ${badgeStyle}">
+                  ${p.condition}
+                </span>
+                <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-slate-950/80 text-slate-300 border border-slate-700/80">
+                  ${p.category}
+                </span>
+              </div>
+              <div class="p-5 flex-1 flex flex-col">
+                <h3 class="font-bold text-white text-base leading-snug group-hover:text-cyan-400 transition-colors">${p.name}</h3>
+                <p class="mt-2 text-xs text-slate-400 leading-relaxed flex-1">${p.specs}</p>
+                <div class="mt-4 pt-4 border-t border-slate-800 flex items-center justify-between gap-2">
+                  <div class="text-lg font-extrabold text-white">${formatRupiah(p.price)}</div>
+                </div>
+                <button
+                  type="button"
+                  onclick="addToCart('${p.id}')"
+                  class="mt-3 w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-cyan-500 text-slate-100 hover:text-slate-950 font-bold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2"
+                >
+                  <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                  Tambah ke Keranjang
+                </button>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      lucide.createIcons();
+    };
+
+    // =========================================================================
+    // 4. KERANJANG BELANJA (CART DRAWER + CHECKOUT)
+    // =========================================================================
+    const updateCartUI = () => {
+      const badge = document.getElementById('cartBadge');
+      const container = document.getElementById('cartItemsContainer');
+      const subtotalEl = document.getElementById('cartSubtotal');
+      const totalEl = document.getElementById('cartTotal');
+      const checkoutBtn = document.getElementById('checkoutBtn');
+
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      badge.textContent = totalQty;
+      subtotalEl.textContent = formatRupiah(totalPrice);
+      totalEl.textContent = formatRupiah(totalPrice);
+      checkoutBtn.disabled = cart.length === 0;
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-14 px-4">
+            <i data-lucide="shopping-bag" class="w-12 h-12 text-slate-600 mx-auto mb-3"></i>
+            <p class="text-sm font-semibold text-slate-300">Keranjang belanja masih kosong</p>
+            <p class="text-xs text-slate-500 mt-1">Pilih laptop, PC, atau sparepart favorit Anda dari katalog.</p>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      container.innerHTML = cart
+        .map(
+          (item) => `
+          <div class="p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800 flex gap-3.5 items-center">
+            <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover shrink-0 bg-slate-900" />
+            <div class="flex-1 min-w-0">
+              <h4 class="text-sm font-bold text-white truncate">${item.name}</h4>
+              <div class="text-xs font-semibold text-cyan-400 mt-0.5">${formatRupiah(item.price)}</div>
+              <div class="mt-2.5 flex items-center justify-between">
+                <div class="inline-flex items-center rounded-lg bg-slate-900 border border-slate-700">
+                  <button type="button" onclick="changeCartQty('${item.id}', -1)" class="px-2.5 py-1 text-slate-300 hover:text-white font-bold">-</button>
+                  <span class="px-2.5 text-xs font-bold text-white">${item.qty}</span>
+                  <button type="button" onclick="changeCartQty('${item.id}', 1)" class="px-2.5 py-1 text-slate-300 hover:text-white font-bold">+</button>
+                </div>
+                <button type="button" onclick="removeCartItem('${item.id}')" class="p-1.5 text-slate-500 hover:text-rose-400 transition-colors" aria-label="Hapus item">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+
+      lucide.createIcons();
+    };
+
+    window.addToCart = (productId) => {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+
+      const existing = cart.find((item) => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+      saveCart();
+      updateCartUI();
+      showToast(`"${product.name}" ditambahkan ke keranjang.`);
+    };
+
+    window.changeCartQty = (productId, delta) => {
+      const item = cart.find((i) => i.id === productId);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter((i) => i.id !== productId);
+      }
+      saveCart();
+      updateCartUI();
+    };
+
+    window.removeCartItem = (productId) => {
+      cart = cart.filter((i) => i.id !== productId);
+      saveCart();
+      updateCartUI();
+      showToast('Produk dihapus dari keranjang.');
+    };
+
+    const toggleCartDrawer = (show) => {
+      const overlay = document.getElementById('cartOverlay');
+      if (show) {
+        overlay.classList.remove('hidden');
+      } else {
+        overlay.classList.add('hidden');
+      }
+    };
+
+    // =========================================================================
+    // 5. KALKULATOR SERVICE & BOOKING
+    // =========================================================================
+    const renderServiceChecklist = () => {
+      const container = document.getElementById('serviceChecklist');
+      container.innerHTML = SERVICES.map(
+        (s) => `
+        <label class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-slate-700 cursor-pointer transition-colors">
+          <div class="flex items-center gap-3">
+            <input type="checkbox" value="${s.id}" class="service-cb w-4 h-4 rounded accent-cyan-500" />
+            <div>
+              <div class="text-sm font-semibold text-white">${s.name}</div>
+              <div class="text-xs text-slate-400">Estimasi: ~${s.hours} jam</div>
+            </div>
+          </div>
+          <div class="text-xs sm:text-sm font-bold text-cyan-400 shrink-0">${formatRupiah(s.price)}</div>
+        </label>
+      `
+      ).join('');
+
+      document.querySelectorAll('.service-cb').forEach((cb) => {
+        cb.addEventListener('change', calculateServiceEstimation);
+      });
+    };
+
+    const getSelectedServices = () => {
+      const checkedIds = Array.from(document.querySelectorAll('.service-cb:checked')).map((cb) => cb.value);
+      return SERVICES.filter((s) => checkedIds.includes(s.id));
+    };
+
+    const calculateServiceEstimation = () => {
+      const selected = getSelectedServices();
+      const totalCost = selected.reduce((sum, s) => sum + s.price, 0);
+      const totalHours = selected.reduce((sum, s) => sum + s.hours, 0);
+
+      document.getElementById('estServicePrice').textContent = formatRupiah(totalCost);
+      if (totalHours === 0) {
+        document.getElementById('estServiceTime').textContent = '-';
+      } else if (totalHours >= 24) {
+        const days = Math.ceil(totalHours / 24);
+        document.getElementById('estServiceTime').textContent = `${days} - ${days + 1} Hari Kerja`;
+      } else {
+        document.getElementById('estServiceTime').textContent = `± ${totalHours} Jam`;
+      }
+    };
+
+    // =========================================================================
+    // 6. CEK STATUS SERVICE (TRACKER)
+    // =========================================================================
+    const renderTicketStatus = (code) => {
+      const cleanCode = code.trim().toUpperCase();
+      const resultEl = document.getElementById('trackResult');
+      const notFoundEl = document.getElementById('trackNotFound');
+
+      const data = tickets[cleanCode];
+      if (!data) {
+        resultEl.classList.add('hidden');
+        notFoundEl.classList.remove('hidden');
+        return;
+      }
+
+      notFoundEl.classList.add('hidden');
+      resultEl.classList.remove('hidden');
+
+      const steps = ['Unit Diterima', 'Diagnosa', 'Pengerjaan', 'Quality Control', 'Siap Diambil'];
+
+      const stepperHtml = steps
+        .map((label, idx) => {
+          const stepNum = idx + 1;
+          const isCompleted = stepNum < data.step;
+          const isCurrent = stepNum === data.step;
+
+          const circleClass = isCompleted
+            ? 'bg-emerald-500 text-slate-950 border-emerald-500'
+            : isCurrent
+            ? 'bg-cyan-500 text-slate-950 border-cyan-400 ring-4 ring-cyan-500/20'
+            : 'bg-slate-950 text-slate-500 border-slate-700';
+
+          const textClass = isCompleted || isCurrent ? 'text-white font-bold' : 'text-slate-500';
+
+          return `
+            <div class="flex sm:flex-col items-center gap-3 sm:gap-2 flex-1">
+              <div class="w-9 h-9 rounded-full border-2 flex items-center justify-center text-xs font-extrabold shrink-0 ${circleClass}">
+                ${isCompleted ? '✓' : stepNum}
+              </div>
+              <span class="text-xs sm:text-center ${textClass}">${label}</span>
+            </div>
+          `;
+        })
+        .join('');
+
+      resultEl.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+          <div>
+            <span class="text-xs text-slate-400">Kode Tiket Service</span>
+            <div class="text-xl font-extrabold font-mono text-cyan-400">${data.code}</div>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 w-fit">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            Status: ${steps[data.step - 1]}
+          </span>
+        </div>
+
+        <!-- Stepper -->
+        <div class="p-5 rounded-2xl bg-slate-950 border border-slate-800 mb-6">
+          <div class="flex flex-col sm:flex-row justify-between gap-4">
+            ${stepperHtml}
+          </div>
+        </div>
+
+        <!-- Detail Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-slate-950/70 border border-slate-800 space-y-2 text-sm">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Detail Perangkat</div>
+            <div class="flex justify-between"><span class="text-slate-400">Pelanggan:</span><span class="font-semibold text-white">${data.customer}</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">Perangkat:</span><span class="font-semibold text-white">${data.deviceName} (${data.deviceType})</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">Update Terakhir:</span><span class="text-slate-300">${data.updatedAt}</span></div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-950/70 border border-slate-800 space-y-2 text-sm">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Rincian &amp; Catatan Teknisi</div>
+            <p class="text-slate-300 text-xs leading-relaxed">${data.technicianNote}</p>
+            <div class="pt-2 border-t border-slate-800 flex justify-between items-center">
+              <span class="text-slate-400 text-xs">Estimasi Total Biaya:</span>
+              <span class="text-base font-extrabold text-cyan-400">${formatRupiah(data.estimatedCost)}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    };
+
+    // =========================================================================
+    // 7. KALKULATOR TAKSIRAN JUAL / TUKAR TAMBAH
+    // =========================================================================
+    const calculateTradeIn = () => {
+      const device = document.getElementById('tiDevice').value;
+      const cpu = document.getElementById('tiCpu').value;
+      const ram = document.getElementById('tiRam').value;
+      const storage = document.getElementById('tiStorage').value;
+      const condition = document.getElementById('tiCondition').value;
+      const completeness = document.getElementById('tiCompleteness').value;
+
+      let base = device === 'Laptop' ? 2000000 : 1800000;
+
+      const cpuMap = { i3: 1000000, i5: 2500000, i7: 4200000, apple: 6500000 };
+      const ramMap = { 4: 0, 8: 400000, 16: 1000000, 32: 1800000 };
+      const storageMap = { hdd: 0, ssd256: 350000, ssd512: 700000, ssd1tb: 1200000 };
+      const condMult = { mulus: 1.0, lecet: 0.85, minus: 0.6 };
+      const compAdd = { fullset: 350000, charger: 100000, batangan: -250000 };
+
+      let estimated = (base + cpuMap[cpu] + ramMap[ram] + storageMap[storage]) * condMult[condition] + compAdd[completeness];
+      estimated = Math.max(800000, Math.round(estimated / 50000) * 50000);
+
+      const minPrice = Math.max(500000, estimated - 350000);
+      const maxPrice = estimated + 350000;
+
+      document.getElementById('tradeInResult').textContent = `${formatRupiah(minPrice)} - ${formatRupiah(maxPrice)}`;
+      return { device, cpu, ram, storage, condition, completeness, minPrice, maxPrice };
+    };
+
+    // =========================================================================
+    // 8. FAQ ACCORDION
+    // =========================================================================
+    const renderFAQ = () => {
+      const container = document.getElementById('faqList');
+      container.innerHTML = FAQS.map(
+        (item, idx) => `
+        <div class="rounded-2xl bg-slate-900/80 border border-slate-800 overflow-hidden">
+          <button
+            type="button"
+            class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-4 text-sm sm:text-base font-bold text-white hover:text-cyan-400 transition-colors"
+            data-index="${idx}"
+          >
+            <span>${item.q}</span>
+            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200"></i>
+          </button>
+          <div class="faq-content hidden px-5 pb-4 text-sm text-slate-400 leading-relaxed border-t border-slate-800/60 pt-3">
+            ${item.a}
+          </div>
+        </div>
+      `
+      ).join('');
+
+      document.querySelectorAll('.faq-toggle').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const content = btn.nextElementSibling;
+          const icon = btn.querySelector('.faq-icon');
+          const isHidden = content.classList.contains('hidden');
+
+          // Close others
+          document.querySelectorAll('.faq-content').forEach((c) => c.classList.add('hidden'));
+          document.querySelectorAll('.faq-icon').forEach((i) => i.classList.remove('rotate-180'));
+
+          if (isHidden) {
+            content.classList.remove('hidden');
+            icon.classList.add('rotate-180');
+          }
+        });
+      });
+    };
+
+    // =========================================================================
+    // 9. EVENT LISTENERS & INITIALIZATION
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderProducts();
+      updateCartUI();
+      renderServiceChecklist();
+      calculateTradeIn();
+      renderFAQ();
+      lucide.createIcons();
+
+      // Mobile Menu Toggle
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      // Category Filters
+      document.querySelectorAll('.cat-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.dataset.category;
+          document.querySelectorAll('.cat-btn').forEach((b) => {
+            b.className = 'cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all';
+          });
+          btn.className = 'cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cyan-500 text-slate-950 transition-all';
+          renderProducts();
+        });
+      });
+
+      // Search & Sort
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderProducts();
+      });
+      document.getElementById('sortSelect').addEventListener('change', (e) => {
+        sortBy = e.target.value;
+        renderProducts();
+      });
+      document.getElementById('resetFilterBtn').addEventListener('click', () => {
+        activeCategory = 'Semua';
+        searchQuery = '';
+        sortBy = 'default';
+        document.getElementById('searchInput').value = '';
+        document.getElementById('sortSelect').value = 'default';
+        document.querySelector('.cat-btn[data-category="Semua"]').click();
+      });
+
+      // Cart Drawer Events
+      document.getElementById('openCartBtn').addEventListener('click', () => toggleCartDrawer(true));
+      document.getElementById('closeCartBtn').addEventListener('click', () => toggleCartDrawer(false));
+      document.getElementById('cartBackdrop').addEventListener('click', () => toggleCartDrawer(false));
+
+      // Checkout Summary Modal
+      document.getElementById('checkoutBtn').addEventListener('click', () => {
+        if (cart.length === 0) return;
+        const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+        const waText =
+          `Halo JawaTech Computer, saya ingin memesan:\n` +
+          cart.map((i, idx) => `${idx + 1}. ${i.name} (${i.qty}x) - ${formatRupiah(i.price * i.qty)}`).join('\n') +
+          `\nTotal: ${formatRupiah(total)}`;
+
+        const itemsHtml = cart
+          .map(
+            (i) => `
+            <div class="flex justify-between py-2 border-b border-slate-800 text-xs sm:text-sm">
+              <span class="text-slate-200">${i.name} <strong class="text-cyan-400">x${i.qty}</strong></span>
+              <span class="font-semibold text-white">${formatRupiah(i.price * i.qty)}</span>
+            </div>
+          `
+          )
+          .join('');
+
+        toggleCartDrawer(false);
+        openModal(
+          'Ringkasan Pesanan Siap Kirim',
+          `
+          <p class="text-slate-400 mb-4">Pesanan Anda telah dirangkum. Salin format pesanan atau lanjutkan konfirmasi ke WhatsApp admin kami.</p>
+          <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 mb-4">
+            ${itemsHtml}
+            <div class="flex justify-between pt-3 text-base font-extrabold text-white">
+              <span>Total Pembayaran</span>
+              <span class="text-emerald-400">${formatRupiah(total)}</span>
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <button type="button" id="copyOrderBtn" class="flex-1 py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs sm:text-sm transition-colors">
+              Salin Format Pesanan
+            </button>
+            <button type="button" id="confirmOrderBtn" class="flex-1 py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm transition-colors">
+              Konfirmasi &amp; Selesai
+            </button>
+          </div>
+          `
+        );
+
+        document.getElementById('copyOrderBtn').addEventListener('click', () => copyText(waText));
+        document.getElementById('confirmOrderBtn').addEventListener('click', () => {
+          cart = [];
+          saveCart();
+          updateCartUI();
+          closeModal();
+          showToast('Pesanan dikonfirmasi! Admin kami akan segera menghubungi Anda.');
+        });
+      });
+
+      // Booking Service Form Submit
+      document.getElementById('bookingForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const selectedServices = getSelectedServices();
+        if (selectedServices.length === 0) {
+          showToast('Silakan centang minimal satu layanan service terlebih dahulu.', 'error');
+          return;
+        }
+
+        const name = document.getElementById('bookName').value.trim();
+        const phone = document.getElementById('bookPhone').value.trim();
+        const deviceName = document.getElementById('bookDevice').value.trim();
+        const notes = document.getElementById('bookNotes').value.trim();
+        const deviceType = document.querySelector('input[name="deviceType"]:checked').value;
+
+        const randomNum = Math.floor(2000 + Math.random() * 7999);
+        const ticketCode = `SRV-2026-${randomNum}`;
+        const totalCost = selectedServices.reduce((sum, s) => sum + s.price, 0);
+
+        const newTicket = {
+          code: ticketCode,
+          customer: name,
+          phone,
+          deviceType,
+          deviceName,
+          services: selectedServices.map((s) => s.name),
+          step: 1,
+          technicianNote: notes
+            ? `Booking online diterima. Keluhan pelanggan: "${notes}". Silakan bawa unit ke toko untuk diagnosa awal.`
+            : 'Booking online diterima. Silakan bawa unit ke toko JawaTech Computer untuk pengecekan awal.',
+          estimatedCost: totalCost,
+          updatedAt: 'Baru saja',
+        };
+
+        saveTicket(newTicket);
+        e.target.reset();
+        document.querySelectorAll('.service-cb').forEach((cb) => (cb.checked = false));
+        calculateServiceEstimation();
+
+        openModal(
+          'Booking Service Berhasil!',
+          `
+          <div class="text-center">
+            <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mx-auto mb-3">
+              <i data-lucide="check-circle-2" class="w-8 h-8"></i>
+            </div>
+            <p class="text-slate-300">Tiket perbaikan Anda telah terdaftar. Simpan Kode Tiket berikut untuk melacak status service:</p>
+            <div class="my-4 p-4 rounded-2xl bg-slate-950 border border-cyan-500/40">
+              <div class="text-2xl font-extrabold font-mono text-cyan-400 tracking-wider">${ticketCode}</div>
+              <div class="text-xs text-slate-400 mt-1">${deviceName} • Estimasi ${formatRupiah(totalCost)}</div>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <button type="button" id="copyTicketBtn" class="flex-1 py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs sm:text-sm">
+                Salin Kode Tiket
+              </button>
+              <button type="button" id="trackNowBtn" class="flex-1 py-3 px-4 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs sm:text-sm">
+                Cek Status Sekarang
+              </button>
+            </div>
+          </div>
+          `
+        );
+
+        document.getElementById('copyTicketBtn').addEventListener('click', () => copyText(ticketCode));
+        document.getElementById('trackNowBtn').addEventListener('click', () => {
+          closeModal();
+          document.getElementById('ticketInput').value = ticketCode;
+          renderTicketStatus(ticketCode);
+          document.getElementById('cek-service').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        showToast(`Tiket ${ticketCode} berhasil dibuat!`);
+      });
+
+      // Track Service Form
+      document.getElementById('trackForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const code = document.getElementById('ticketInput').value;
+        if (!code.trim()) {
+          showToast('Masukkan Kode Tiket terlebih dahulu.', 'error');
+          return;
+        }
+        renderTicketStatus(code);
+      });
+
+      document.querySelectorAll('.demo-ticket-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const code = btn.dataset.demoTicket;
+          document.getElementById('ticketInput').value = code;
+          renderTicketStatus(code);
+        });
+      });
+
+      // Trade-In Calculator
+      document.querySelectorAll('.ti-input').forEach((el) => {
+        el.addEventListener('change', calculateTradeIn);
+      });
+
+      document.getElementById('submitTradeInBtn').addEventListener('click', () => {
+        const res = calculateTradeIn();
+        const summaryText = `Halo JawaTech Computer, saya ingin mengajukan Jual/Tukar Tambah:\nPerangkat: ${res.device}\nProsesor: ${res.cpu.toUpperCase()}\nRAM: ${res.ram}GB\nStorage: ${res.storage.toUpperCase()}\nKondisi: ${res.condition}\nKelengkapan: ${res.completeness}\nEstimasi Taksiran: ${formatRupiah(res.minPrice)} - ${formatRupiah(res.maxPrice)}`;
+
+        openModal(
+          'Pengajuan Jual / Tukar Tambah',
+          `
+          <p class="text-slate-400 mb-4">Berikut ringkasan spesifikasi perangkat Anda untuk penawaran ke tim JawaTech Computer:</p>
+          <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-2 text-xs sm:text-sm mb-4">
+            <div class="flex justify-between"><span class="text-slate-400">Perangkat:</span><span class="font-semibold text-white">${res.device}</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">Prosesor / RAM:</span><span class="font-semibold text-white">${res.cpu.toUpperCase()} / ${res.ram} GB</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">Kondisi / Kelengkapan:</span><span class="font-semibold text-white capitalize">${res.condition} / ${res.completeness}</span></div>
+            <div class="pt-2 border-t border-slate-800 flex justify-between items-center">
+              <span class="text-slate-400">Estimasi Taksiran:</span>
+              <span class="font-extrabold text-emerald-400">${formatRupiah(res.minPrice)} - ${formatRupiah(res.maxPrice)}</span>
+            </div>
+          </div>
+          <button type="button" id="copyTradeInBtn" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition-colors">
+            Salin Detail Penawaran untuk WhatsApp
+          </button>
+          `
+        );
+
+        document.getElementById('copyTradeInBtn').addEventListener('click', () => {
+          copyText(summaryText);
+          closeModal();
+        });
+      });
+
+      // Modal Close Events
+      document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+      document.getElementById('modalBackdrop').addEventListener('click', closeModal);
+    });
+  </script>
+</body>
+</html>
